@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siena Studio · Luxury Brow & Nail Bar en Popayán</title>
+  <meta name="description" content="Estudio boutique de diseño de cejas, laminado, manicura rusa, builder gel y soft gel en Popayán. Reclama tu bono del 15% OFF, explora la Color Library y cotiza tu cita." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- FRANJA SUPERIOR PROMOCIONAL -->
+  <div class="announcement">
+    <div class="container announcement__inner">
+      <p>
+        <strong>15% OFF en tu primera cita</strong> en Popayán con tu bono de bienvenida
+        <button type="button" class="promo-pill" data-open-promo="barra_superior">
+          Reclamar bono
+        </button>
+      </p>
+      <div class="announcement__links">
+        <a href="#bono-descuento">Bono 15%</a>
+        <span aria-hidden="true">·</span>
+        <a href="#vip">Tarjeta VIP</a>
+        <span aria-hidden="true">·</span>
+        <a href="#eventos">Bonos de regalo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#inicio" class="brand">
+        <span class="brand__monogram" aria-hidden="true">S</span>
+        <span class="brand__text">
+          <span class="brand__name" data-brand>Siena Studio</span>
+          <span class="brand__sub">POPAYÁN · BROW & NAIL BAR</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#experiencias">Experiencias</a>
+        <a href="#biblioteca">Color Library</a>
+        <a href="#bono-descuento">Bono 15%</a>
+        <a href="#cotizador">Cotizador</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#fundadora">Nosotras</a>
+        <a href="#cotizador" class="btn btn--primary btn--sm">Reservar cita</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO EDITORIAL -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <div class="edition-tag">
+            <span class="edition-tag__dot" aria-hidden="true"></span>
+            <span>COLECCIÓN SEDA & BRUMA · <span data-zone-short>CATAY · NORTE DE POPAYÁN</span></span>
+          </div>
+
+          <h1 class="hero__title">
+            Cejas y uñas pensadas como un <em>ritual editorial</em>, no como un turno más.
+          </h1>
+
+          <p class="hero__subtitle">
+            Visagismo medido a mano, laminado orgánico, manicura rusa impecable y sistemas en gel de larga duración. Un espacio sereno en Popayán donde la bioseguridad, la puntualidad y la estética están al mismo nivel.
+          </p>
+
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary btn--lg" data-open-promo="hero_cta">
+              <span>Obtener bono 15% OFF</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <a href="#cotizador" class="btn btn--ghost btn--lg">
+              <span>Armar y cotizar cita</span>
+            </a>
+          </div>
+
+          <div class="hero__rating">
+            <div class="stars" aria-label="4.9 de 5 estrellas">★★★★★</div>
+            <span><strong>4.9/5</strong> · +420 reseñas verificadas en Popayán</span>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="hero-frame">
+            <button
+              type="button"
+              class="photo-zoom hero-frame__media"
+              data-lightbox-src="hero-estudio.jpg"
+              data-lightbox-caption="Colección Seda & Bruma: cejas laminadas orgánicas y soft gel milky rose."
+              aria-label="Ampliar fotografía principal"
+            >
+              <img
+                src="hero-estudio.jpg"
+                alt="Retrato editorial de clienta con cejas laminadas naturales y manicura almendrada tono nude"
+                onerror="this.classList.add('is-missing')"
+              />
+            </button>
+
+            <div class="hero-float-card">
+              <div class="hero-float-card__swatch" aria-hidden="true"></div>
+              <div>
+                <span class="hero-float-card__label">Tono más pedido</span>
+                <strong>Milky Rose + Laminado Pluma</strong>
+                <span data-hours-short>Lun – Sáb · 8:30 a.m. a 7:00 p.m.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CINTA DE ESTÁNDARES -->
+    <section class="standards-strip" aria-label="Estándares del estudio">
+      <div class="container standards-strip__inner">
+        <span>AUTOCLAVE GRADO MÉDICO</span>
+        <span class="sep" aria-hidden="true">✦</span>
+        <span>FÓRMULAS 21-FREE & VEGANAS</span>
+        <span class="sep" aria-hidden="true">✦</span>
+        <span>VISAGISMO PERSONALIZADO</span>
+        <span class="sep" aria-hidden="true">✦</span>
+        <span>GARANTÍA DE 5 DÍAS</span>
+        <span class="sep" aria-hidden="true">✦</span>
+        <span>CITA SIN ESPERAS EN POPAYÁN</span>
+      </div>
+    </section>
+
+    <!-- 3. EXPERIENCIAS POR TIEMPO -->
+    <section class="section experiences" id="experiencias">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">El Método Siena</span>
+          <h2>Cuatro experiencias diseñadas según tu tiempo</h2>
+          <p>Nuestras artistas siguen un protocolo propio para entregar el mismo acabado limpio y duradero en cada cita. Elige tu ritmo y prearma tu reserva.</p>
+        </div>
+
+        <div class="exp-grid">
+          <article class="exp-card exp-card--featured reveal">
+            <div class="exp-card__top">
+              <span class="exp-badge">Más reservada</span>
+              <span class="exp-time">90 – 120 min</span>
+            </div>
+            <h3>Luxury</h3>
+            <p>El ritual completo para desconectarte: diseño + laminado o henna de cejas, nivelación en builder gel o soft gel, hidratación botánica y bebida artesanal.</p>
+            <div class="exp-card__foot">
+              <span>Desde <strong>$66.000 COP</strong></span>
+              <button type="button" class="exp-btn" data-preset="luxury">Elegir Luxury →</button>
+            </div>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-card__top">
+              <span class="exp-badge exp-badge--soft">Esencial</span>
+              <span class="exp-time">50 – 75 min</span>
+            </div>
+            <h3>Signature</h3>
+            <p>Nuestros tratamientos insignia de precisión: esmaltado semipermanente con manicura rusa limpia o laminado de cejas orgánico con hidratación nutritiva.</p>
+            <div class="exp-card__foot">
+              <span>Desde <strong>$50.000 COP</strong></span>
+              <button type="button" class="exp-btn" data-preset="signature">Elegir Signature →</button>
+            </div>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-card__top">
+              <span class="exp-badge exp-badge--soft">Rápida</span>
+              <span class="exp-time">25 – 45 min</span>
+            </div>
+            <h3>Express</h3>
+            <p>Ideal entre oficina, universidad o planes de tarde: diseño de cejas con visagismo en hilo/cera o manicura tradicional con acabado impecable.</p>
+            <div class="exp-card__foot">
+              <span>Desde <strong>$22.000 COP</strong></span>
+              <button type="button" class="exp-btn" data-preset="express">Elegir Express →</button>
+            </div>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-card__top">
+              <span class="exp-badge exp-badge--soft">Cuidado</span>
+              <span class="exp-time">15 – 25 min</span>
+            </div>
+            <h3>Retoque & Retiro</h3>
+            <p>Retiro seguro de sistemas anteriores sin maltratar tu lámina natural, depilación de mantenimiento o baño hidratante fortalecedor.</p>
+            <div class="exp-card__foot">
+              <span>Desde <strong>$15.000 COP</strong></span>
+              <button type="button" class="exp-btn" data-preset="retiro">Elegir Retiro →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LOOKBOOK & ESPACIO -->
+    <section class="section lookbook" id="lookbook">
+      <div class="container">
+        <div class="lookbook__head reveal">
+          <div>
+            <span class="kicker">Lookbook & Estudio</span>
+            <h2>Estética serena, manos expertas</h2>
+          </div>
+          <p>Haz clic en cualquier fotografía para ver el detalle de cerca. Así luce la experiencia real en nuestro espacio de Popayán.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card--wide bento-card--media reveal">
+            <button
+              type="button"
+              class="photo-zoom bento-media"
+              data-lightbox-src="interior-salon.jpg"
+              data-lightbox-caption="Interior de Siena Studio en el norte de Popayán: paredes orgánicas, luz natural y calma."
+              aria-label="Ampliar foto del interior del estudio"
+            >
+              <img src="interior-salon.jpg" alt="Interior minimalista y cálido del estudio boutique de cejas y uñas" loading="lazy" onerror="this.classList.add('is-missing')" />
+              <span class="bento-zoom-hint">Ampliar</span>
+            </button>
+            <div class="bento-body bento-body--dark">
+              <span class="bento-tag bento-tag--light">El Espacio · Catay, Popayán</span>
+              <h3>Arquitectura pensada para bajar el ritmo</h3>
+              <p>Iluminación cálida, sillones cómodos, música suave y café o infusión de cortesía mientras cuidamos cada detalle.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--media reveal">
+            <button
+              type="button"
+              class="photo-zoom bento-media bento-media--square"
+              data-lightbox-src="servicio-cejas.jpg"
+              data-lightbox-caption="Brow Bar: visagismo, laminado efecto pluma y sombreado en henna."
+              aria-label="Ampliar foto de diseño de cejas"
+            >
+              <img src="servicio-cejas.jpg" alt="Primer plano de cejas diseñadas y laminadas con acabado natural" loading="lazy" onerror="this.classList.add('is-missing')" />
+              <span class="bento-zoom-hint">Ampliar</span>
+            </button>
+            <div class="bento-body">
+              <span class="bento-tag">Brow Bar</span>
+              <h3>Visagismo & Laminado</h3>
+              <p>Respetamos el crecimiento natural de tu ceja para enmarcar la mirada con simetría real y cero rigidez.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--media reveal">
+            <button
+              type="button"
+              class="photo-zoom bento-media bento-media--square"
+              data-lightbox-src="servicio-unas.jpg"
+              data-lightbox-caption="Nail Studio: soft gel almendrado en milky rose con micro detalle dorado."
+              aria-label="Ampliar foto de uñas"
+            >
+              <img src="servicio-unas.jpg" alt="Manicura soft gel almendrada tono leche rosado con micro detalle dorado" loading="lazy" onerror="this.classList.add('is-missing')" />
+              <span class="bento-zoom-hint">Ampliar</span>
+            </button>
+            <div class="bento-body">
+              <span class="bento-tag">Nail Studio</span>
+              <h3>Gel, Builder & Nail Art</h3>
+              <p>Cutículas pulidas, estructura delgada y resistencia real de más de 21 días sin dañar tu uña natural.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COLOR & BROW LIBRARY -->
+    <section class="section library-section" id="biblioteca">
+      <div class="container">
+        <div class="library-shell reveal">
+          <div class="library-top">
+            <div>
+              <span class="kicker">Inspiration · Color & Brow Library</span>
+              <h2>Llega a tu cita ya decidida</h2>
+              <p>Explora nuestra curaduría de tonos de uñas y acabados de cejas más pedidos en Popayán. Al elegir uno, se guarda automáticamente para tu reserva.</p>
+            </div>
+
+            <div class="library-switch" role="tablist" aria-label="Tipo de biblioteca">
+              <button type="button" class="switch-btn is-active" data-lib-tab="nails" role="tab" aria-selected="true">Tonos de Uñas</button>
+              <button type="button" class="switch-btn" data-lib-tab="brows" role="tab" aria-selected="false">Estilos de Cejas</button>
+            </div>
+          </div>
+
+          <div class="library-grid">
+            <div class="swatch-list" id="swatchList"></div>
+
+            <div class="swatch-preview" id="swatchPreview" aria-live="polite">
+              <div class="swatch-preview__stage">
+                <div class="nail-capsule" id="nailCapsule">
+                  <span class="nail-capsule__gloss" aria-hidden="true"></span>
+                  <span class="nail-capsule__accent" id="nailAccent" aria-hidden="true"></span>
+                </div>
+                <span class="swatch-code" id="previewCode">SIENA · 01</span>
+              </div>
+
+              <div class="swatch-preview__info">
+                <span class="bento-tag" id="previewFinish">Acabado Translúcido Gloss</span>
+                <h3 id="previewName">Milky Rose</h3>
+                <p id="previewDesc">El favorito atemporal de efecto manos limpias. Aporta luminosidad inmediata y favorece todos los tonos de piel.</p>
+
+                <div class="swatch-meta">
+                  <div>
+                    <span>Ideal para</span>
+                    <strong id="previewIdeal">Soft Gel, Builder Gel o Semipermanente</strong>
+                  </div>
+                  <div>
+                    <span>Duración estimada</span>
+                    <strong id="previewWear">21 a 28 días</strong>
+                  </div>
+                </div>
+
+                <div class="swatch-actions">
+                  <button type="button" class="btn btn--primary btn--sm" id="saveLookBtn">
+                    Guardar este estilo para mi cita
+                  </button>
+                  <span class="saved-badge" id="savedLookNotice"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECCIÓN VISIBLE DE BONO DE DESCUENTO + CAPTURA DE CORREO Y WHATSAPP -->
+    <section class="section voucher-section" id="bono-descuento">
+      <div class="container">
+        <div class="voucher-shell reveal">
+          <!-- Ticket visual del bono -->
+          <div class="voucher-ticket">
+            <div class="voucher-ticket__inner">
+              <div class="voucher-ticket__top">
+                <span class="voucher-kicker">Bono Exclusivo · Primera Visita</span>
+                <span class="voucher-brand" data-brand>Siena Studio</span>
+              </div>
+
+              <div class="voucher-ticket__main">
+                <div class="voucher-discount">15%<span>OFF</span></div>
+                <h3>Tu primera cita en Popayán tiene beneficio especial</h3>
+                <p>Válido en servicios individuales de cejas o uñas (1 solo uso, vigencia de 30 días). Déjanos tu correo y WhatsApp y te enviaremos tu PIN personal al instante, además de promociones exclusivas y tu detalle de cumpleaños.</p>
+              </div>
+
+              <div class="voucher-ticket__foot">
+                <div>
+                  <span class="voucher-code-label">PIN personal</span>
+                  <strong class="voucher-code-value" id="ticketCodeDisplay">SIENA-••••</strong>
+                </div>
+                <span class="voucher-status" id="ticketStatus">Completa tus datos →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario de captura (Correo + WhatsApp + Segmentación) -->
+          <div class="voucher-form-wrap">
+            <form class="lead-form" id="voucherForm" data-lead-origin="seccion_bono">
+              <span class="kicker">Club Siena · Promociones & Beneficios</span>
+              <h3>Activa tu bono de descuento</h3>
+              <p class="lead-form__sub">Enviamos tu PIN único por correo, además de promociones seleccionadas, cupos de fin de semana y sorpresas en tu mes de cumpleaños.</p>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Nombre</span>
+                  <input type="text" name="nombre" placeholder="Ej: Valentina" required />
+                </label>
+                <label class="field">
+                  <span>Mes de cumpleaños (opcional)</span>
+                  <select name="cumpleanos">
+                    <option value="">Seleccionar...</option>
+                    <option value="Enero">Enero</option>
+                    <option value="Febrero">Febrero</option>
+                    <option value="Marzo">Marzo</option>
+                    <option value="Abril">Abril</option>
+                    <option value="Mayo">Mayo</option>
+                    <option value="Junio">Junio</option>
+                    <option value="Julio">Julio</option>
+                    <option value="Agosto">Agosto</option>
+                    <option value="Septiembre">Septiembre</option>
+                    <option value="Octubre">Octubre</option>
+                    <option value="Noviembre">Noviembre</option>
+                    <option value="Diciembre">Diciembre</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Correo electrónico</span>
+                  <input type="email" name="correo" placeholder="tucorreo@ejemplo.com" required />
+                </label>
+                <label class="field">
+                  <span>Número de WhatsApp</span>
+                  <input type="tel" name="telefono" placeholder="Ej: 312 456 7890" minlength="7" required />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>¿Qué servicio te interesa más?</span>
+                <select name="interes" required>
+                  <option value="Combo Cejas + Uñas">Combo Cejas + Uñas</option>
+                  <option value="Diseño o Laminado de Cejas">Diseño o Laminado de Cejas</option>
+                  <option value="Semipermanente / Builder / Soft Gel">Semipermanente / Builder / Soft Gel</option>
+                  <option value="Bonos de regalo o Eventos grupales">Bonos de regalo o Eventos grupales</option>
+                </select>
+              </label>
+
+              <label class="consent-check">
+                <input type="checkbox" name="acepta_datos" required />
+                <span>Autorizo el tratamiento de mis datos (Ley 1581 de 2012) para recibir mi bono, promociones y novedades de Siena Studio.</span>
+              </label>
+
+              <button type="submit" class="btn btn--primary btn--lg btn--full">
+                Recibir mi PIN del 15% OFF
+              </button>
+              <p class="lead-feedback" id="voucherFeedback" aria-live="polite"></p>
+            </form>
+
+            <!-- Vista confirmada cuando ya se desbloquea -->
+            <div class="lead-success" id="voucherSuccess" hidden>
+              <span class="success-pill">¡Bono enviado! ✓</span>
+              <h3>Revisa tu correo electrónico</h3>
+              <p>Te enviamos tu <strong>PIN personal de 1 uso</strong> (formato <span class="code-highlight">SIENA-XXXX</span>) con el <strong>15% OFF</strong>, válido por <strong>30 días</strong>. Ya simulamos el descuento en el cotizador de abajo. Si no lo ves, revisa Spam o Promociones.</p>
+              <div class="lead-success__actions">
+                <a href="#cotizador" class="btn btn--primary btn--sm">Ir al cotizador con 15% OFF</a>
+                <a href="#" class="btn btn--ghost btn--sm" id="voucherWaBtn" target="_blank" rel="noopener noreferrer">Avisar por WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LA FÓRMULA IMPECABLE -->
+    <section class="section formula-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">La Fórmula Impecable</span>
+          <h2>Rendimiento de salón de lujo, cuidado real en cada paso</h2>
+        </div>
+
+        <div class="formula-grid">
+          <article class="formula-card reveal">
+            <span class="formula-num">01</span>
+            <h3>21+ días de brillo espejo</h3>
+            <p>Preparación precisa de la lámina y sellado térmico en lámpara LED calibrada para que el esmalte no pierda brillo ni se desprenda en las puntas.</p>
+          </article>
+
+          <article class="formula-card reveal">
+            <span class="formula-num">02</span>
+            <h3>Insumos 21-Free y libres de crueldad</h3>
+            <p>Trabajamos con geles hipoalergénicos, ceras de baja temperatura y lociones de laminado enriquecidas con queratina vegetal y aceite de argán.</p>
+          </article>
+
+          <article class="formula-card reveal">
+            <span class="formula-num">03</span>
+            <h3>Bioseguridad visible frente a ti</h3>
+            <p>Cada herramienta metálica pasa por limpieza ultrasónica y esterilización en bolsa sellada que abrimos delante de ti al iniciar tu turno.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. COTIZADOR INTERACTIVO EN COP -->
+    <section class="section calculator-section" id="cotizador">
+      <div class="container">
+        <div class="calc-shell reveal">
+          <div class="calc-header">
+            <span class="kicker">Precios claros en pesos colombianos</span>
+            <h2>Arma tu cita y calcula tu total al instante</h2>
+            <p>Combina cejas, uñas o paquetes. Si ya pediste tu PIN de bienvenida (<strong>SIENA-XXXX</strong>), puedes ingresarlo aquí o reclamarlo arriba para ver tu total con 15% OFF.</p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar servicios">
+            <button type="button" class="filter-tab is-active" data-filter="todos">Todos</button>
+            <button type="button" class="filter-tab" data-filter="cejas">Cejas</button>
+            <button type="button" class="filter-tab" data-filter="unas">Uñas</button>
+            <button type="button" class="filter-tab" data-filter="combos">Combos</button>
+            <button type="button" class="filter-tab" data-filter="retiros">Retiros</button>
+          </div>
+
+          <div class="builder-layout">
+            <div class="service-picker" id="servicePicker"></div>
+
+            <aside class="builder-summary" aria-live="polite">
+              <div class="builder-summary__head">
+                <span class="kicker">Tu bolsa de reserva</span>
+                <h3>Resumen de cita</h3>
+              </div>
+
+              <div class="selected-look-pill" id="selectedLookPill" hidden>
+                <span>Estilo elegido: <strong id="selectedLookText"></strong></span>
+                <button type="button" id="clearLookBtn" aria-label="Quitar estilo">✕</button>
+              </div>
+
+              <ul class="summary-list" id="summaryList"></ul>
+
+              <div class="promo-box">
+                <label for="promoInput" class="sr-only">PIN de descuento</label>
+                <input type="text" id="promoInput" placeholder="Tu PIN (ej: SIENA-4829)" autocomplete="off" />
+                <button type="button" class="btn btn--outline btn--sm" id="applyPromoBtn">Aplicar</button>
+              </div>
+              <p class="promo-feedback" id="promoFeedback"></p>
+
+              <div class="summary-stats">
+                <div class="summary-row">
+                  <span>Duración estimada</span>
+                  <strong id="summaryDuration">0 min</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Sellos VIP que acumulas</span>
+                  <strong id="summaryStamps">0 sellos</strong>
+                </div>
+                <div class="summary-row summary-row--discount" id="discountRow" hidden>
+                  <span id="discountLabel">Descuento bienvenida (15%)</span>
+                  <strong id="summaryDiscount">-$0 COP</strong>
+                </div>
+                <div class="summary-total">
+                  <span>Total estimado</span>
+                  <strong id="summaryTotal">$0 COP</strong>
+                </div>
+              </div>
+
+              <a href="#" class="btn btn--primary btn--lg btn--full" id="bookSelectionBtn" target="_blank" rel="noopener noreferrer">
+                <span>Reservar por WhatsApp</span>
+              </a>
+              <p class="summary-note">
+                Atendemos con abono de reserva por Nequi, Daviplata o transferencia.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BONOS DE REGALO & EVENTOS PRIVADOS -->
+    <section class="section events-section" id="eventos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">Gift Cards & Experiencias Grupales</span>
+          <h2>Regala una pausa de belleza o celebra con nosotras</h2>
+          <p>Desde bonos digitales entregados al instante hasta tardes privadas para novias, cumpleaños y grados en Popayán.</p>
+        </div>
+
+        <div class="events-grid">
+          <div class="gift-builder reveal">
+            <div class="gift-card-visual">
+              <div class="gift-card-visual__top">
+                <span>BONO DIGITAL · POPAYÁN</span>
+                <strong data-brand>Siena Studio</strong>
+              </div>
+              <div class="gift-card-visual__center">
+                <span class="gift-card-visual__to">Para: <em id="giftRecipientPreview">Alguien especial</em></span>
+                <div class="gift-card-visual__amount" id="giftAmountPreview">$80.000 COP</div>
+              </div>
+              <div class="gift-card-visual__bottom">
+                <span>Válido por 90 días · Cejas y Uñas</span>
+                <span>✦</span>
+              </div>
+            </div>
+
+            <div class="gift-controls">
+              <h3>Personaliza tu Bono de Regalo</h3>
+              <div class="gift-amounts" role="group" aria-label="Valor del bono de regalo">
+                <button type="button" class="amount-chip" data-gift-amount="50000">$50.000</button>
+                <button type="button" class="amount-chip is-active" data-gift-amount="80000">$80.000</button>
+                <button type="button" class="amount-chip" data-gift-amount="120000">$120.000</button>
+                <button type="button" class="amount-chip" data-gift-amount="180000">$180.000</button>
+              </div>
+
+              <label class="field">
+                <span>Nombre de quien recibe el bono</span>
+                <input type="text" id="giftRecipientInput" placeholder="Ej: Mamá, Valentina, Andrea..." maxlength="32" />
+              </label>
+
+              <a href="#" class="btn btn--primary btn--full" id="buyGiftBtn" target="_blank" rel="noopener noreferrer">
+                Solicitar este bono digital por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <article class="private-events reveal">
+            <div class="private-events__media">
+              <img
+                src="eventos-bonos.jpg"
+                alt="Experiencia grupal de belleza con bonos de regalo y copas de brindis en el estudio"
+                loading="lazy"
+                onerror="this.classList.add('is-missing')"
+              />
+              <span class="private-events__tag">Eventos Privados · Popayán</span>
+            </div>
+
+            <div class="private-events__body">
+              <h3>Novias, Grados & Tardes de Amigas</h3>
+              <p>Reserva el estudio en exclusiva para grupos de 3 a 6 personas con estaciones simultáneas de cejas y uñas, tabla de snacks, bebidas y música elegida por ustedes.</p>
+
+              <ul class="private-events__list">
+                <li>✓ Preparación de novia y damas de honor</li>
+                <li>✓ Paquetes para grados universitarios y cumpleaños</li>
+                <li>✓ Tarifas preferenciales desde 3 invitadas</li>
+              </ul>
+
+              <a href="#" class="btn btn--outline" id="eventsWaBtn" target="_blank" rel="noopener noreferrer">
+                Cotizar experiencia grupal
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. TARJETA VIP + INVITA A UNA AMIGA -->
+    <section class="section vip-section" id="vip">
+      <div class="container">
+        <div class="vip-shell reveal">
+          <div class="vip-copy">
+            <span class="kicker">Siena Rewards · Club de Clientas</span>
+            <h2>Cada visita suma, y compartir también premia</h2>
+            <p>Con tu número de WhatsApp acumulas sellos digitales en cada visita. Al completar <strong>10 sellos</strong>, disfrutas <strong>30% OFF</strong> en cualquier servicio.</p>
+
+            <div class="refer-card">
+              <div>
+                <strong>Invita a una amiga</strong>
+                <p>Si tu amiga agenda su primera cita mencionando tu nombre, ambas reciben <strong>$15.000 COP</strong> de bono en su próximo servicio.</p>
+              </div>
+              <a href="#" class="btn btn--ghost btn--sm" id="referFriendBtn" target="_blank" rel="noopener noreferrer">
+                Compartir por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="loyalty-card">
+            <div class="loyalty-card__top">
+              <div>
+                <span class="loyalty-card__label">TARJETA DIGITAL VIP · POPAYÁN</span>
+                <h3 data-brand>Siena Studio</h3>
+              </div>
+              <span class="loyalty-card__reward" id="stampStatus">4 / 10 sellos</span>
+            </div>
+
+            <div class="stamp-grid" id="stampGrid" aria-label="Sellos de tarjeta de fidelidad"></div>
+
+            <div class="loyalty-card__bottom">
+              <span id="stampMessage">Te faltan 6 sellos para tu 30% OFF.</span>
+              <button type="button" class="loyalty-reset" id="resetStamps">Probar desde 1</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. HISTORIA DE LA FUNDADORA -->
+    <section class="section founder-section" id="fundadora">
+      <div class="container founder-grid">
+        <div class="founder-media reveal">
+          <div class="founder-frame">
+            <img
+              src="fundadora.jpg"
+              alt="Fundadora y directora creativa del estudio de cejas y uñas en Popayán"
+              loading="lazy"
+              onerror="this.classList.add('is-missing')"
+            />
+          </div>
+        </div>
+
+        <div class="founder-copy reveal">
+          <span class="kicker">Creado para elevar el estándar</span>
+          <h2>“Mi visión fue simple: que en Popayán exista un estudio donde la higiene, la estética y el trato sean impecables siempre.”</h2>
+          <p>
+            Después de ver salones apresurados, insumos sin respaldo y resultados inconsistentes de una cita a otra, nació <strong data-brand>Siena Studio</strong> con un propósito claro: reunir técnicas internacionales de visagismo y manicura moderna bajo un mismo techo, con tiempos reales y atención cálida.
+          </p>
+          <p>
+            Cada artista de nuestro equipo trabaja bajo el mismo estándar de precisión para que, sin importar con quién agendes, salgas amando tus manos y tu mirada.
+          </p>
+
+          <div class="founder-sign">
+            <strong data-founder-name>Camila Restrepo</strong>
+            <span data-founder-role>Fundadora & Directora Creativa · Popayán</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. TESTIMONIOS -->
+    <section class="section testimonials" id="opiniones">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">Amado por nuestras clientas</span>
+          <h2>4.9 estrellas en Popayán</h2>
+          <p>Reseñas reales destacando la técnica, la higiene y la dedicación de nuestro equipo.</p>
+        </div>
+
+        <div class="testimonials__grid">
+          <article class="testimonial-card reveal">
+            <div class="testimonial-card__meta">
+              <div class="stars" aria-label="5 estrellas">★★★★★</div>
+              <span class="verified-tag">Laminado + Visagismo</span>
+            </div>
+            <p class="testimonial-card__quote">
+              “Me atendió <strong>Valentina</strong> y fue la primera vez que alguien se tomó el tiempo de medir mis cejas antes de tocar un solo vello. El resultado se ve súper natural y ordenado sin necesidad de maquillarme.”
+            </p>
+            <div class="testimonial-card__author">
+              <div class="avatar">MC</div>
+              <div>
+                <strong>Mariana Córdoba</strong>
+                <span>Barrio Catay · Clienta recurrente</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="testimonial-card__meta">
+              <div class="stars" aria-label="5 estrellas">★★★★★</div>
+              <span class="verified-tag">Builder Gel · Milky Rose</span>
+            </div>
+            <p class="testimonial-card__quote">
+              “Desde que entras sientes otro nivel: limpieza impecable, abren las herramientas selladas frente a ti y <strong>Daniela</strong> tiene una mano increíble. Llevo 25 días con mi Builder Gel intacto.”
+            </p>
+            <div class="testimonial-card__author">
+              <div class="avatar">SV</div>
+              <div>
+                <strong>Sofía Vallejo</strong>
+                <span>Centro Histórico · Popayán</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="testimonial-card__meta">
+              <div class="stars" aria-label="5 estrellas">★★★★★</div>
+              <span class="verified-tag">Dúo Luxury</span>
+            </div>
+            <p class="testimonial-card__quote">
+              “Usé la biblioteca de tonos antes de ir y llegué decidida por el Glazed Vanilla. En menos de dos horas salí con cejas y uñas perfectas, sin esperas y con mi cupón de bienvenida aplicado.”
+            </p>
+            <div class="testimonial-card__author">
+              <div class="avatar">LP</div>
+              <div>
+                <strong>Laura Paz</strong>
+                <span>La Esmeralda · Popayán</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. UBICACIÓN Y SOLICITUD RÁPIDA (AHORA CON CORREO Y WHATSAPP) -->
+    <section class="section offer" id="ubicacion">
+      <div class="container">
+        <div class="offer-card reveal">
+          <div class="offer-card__left">
+            <span class="kicker kicker--light">Visítanos en Popayán</span>
+            <h2>Tu espacio reservado te espera</h2>
+            <p>Atendemos exclusivamente con cita para garantizarte puntualidad, calma y cero filas.</p>
+
+            <ul class="location-details">
+              <li>
+                <strong>Dirección</strong>
+                <span data-address>Barrio Catay, Sector Norte · Popayán, Cauca</span>
+              </li>
+              <li>
+                <strong>Horarios de atención</strong>
+                <span data-hours>Lunes a sábado · 8:30 a.m. – 7:00 p.m. (Domingos previa reserva)</span>
+              </li>
+              <li>
+                <strong>WhatsApp de reservas</strong>
+                <span data-phone-display>+57 300 123 4567</span>
+              </li>
+            </ul>
+
+            <a href="#" class="btn btn--light-outline" id="mapsLink" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Ver ruta en Google Maps</span>
+            </a>
+          </div>
+
+          <div class="offer-card__right">
+            <form class="booking-box" id="quickBookingForm">
+              <h3>Reserva rápida</h3>
+              <p class="booking-box__sub">Registra tus datos para confirmar horario y enviarte recordatorios.</p>
+
+              <label class="field">
+                <span>Tu nombre</span>
+                <input type="text" id="clientName" placeholder="Ej: Natalia" required />
+              </label>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>WhatsApp</span>
+                  <input type="tel" id="clientPhone" placeholder="312 456 7890" minlength="7" required />
+                </label>
+                <label class="field">
+                  <span>Correo electrónico</span>
+                  <input type="email" id="clientEmail" placeholder="tu@correo.com" required />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Jornada preferida</span>
+                <select id="preferredDay">
+                  <option value="Entre semana (mañana)">Entre semana (mañana)</option>
+                  <option value="Entre semana (tarde)">Entre semana (tarde)</option>
+                  <option value="Sábado (mañana)">Sábado (mañana)</option>
+                  <option value="Sábado (tarde)">Sábado (tarde)</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Servicio o nota adicional</span>
+                <input type="text" id="serviceNote" placeholder="Ej: Dúo cejas + semipermanente tono Milky Rose" />
+              </label>
+
+              <label class="consent-check consent-check--compact">
+                <input type="checkbox" id="bookingConsent" required />
+                <span>Autorizo el uso de mis datos para confirmar la cita y recibir novedades (Ley 1581).</span>
+              </label>
+
+              <button type="submit" class="btn btn--primary btn--lg btn--full">
+                Confirmar disponibilidad en WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. FAQ -->
+    <section class="section faq" id="faq">
+      <div class="container faq__container">
+        <div class="section-header reveal">
+          <span class="kicker">Preguntas frecuentes</span>
+          <h2>Todo lo que necesitas saber antes de tu visita</h2>
+        </div>
+
+        <div class="accordion reveal" data-accordion="faq">
+          <div class="accordion__item is-open">
+            <button type="button" class="accordion__trigger" aria-expanded="true">
+              <span>¿Cómo recibo y uso mi bono del 15% OFF?</span>
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion__panel">
+              <div class="accordion__content">
+                Solo haz clic en <strong>Reclamar bono</strong> o llena la tarjeta de descuento de esta página con tu nombre, correo y WhatsApp. En segundos recibirás en tu correo un <strong>PIN personal de 1 solo uso</strong> (formato <strong>SIENA-XXXX</strong>), válido por <strong>30 días</strong>. Envíalo por WhatsApp al agendar tu primera cita (y si no lo ves, revisa tu carpeta de Spam o Promociones).
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button type="button" class="accordion__trigger" aria-expanded="false">
+              <span>¿Qué diferencia hay entre Semipermanente, Builder Gel y Soft Gel?</span>
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion__panel">
+              <div class="accordion__content">
+                El <strong>semipermanente</strong> aporta color y brillo duradero sobre tu uña natural. El <strong>builder gel</strong> suma una capa niveladora fortalecedora ideal para uñas frágiles. El <strong>soft gel</strong> crea una extensión ligera y estilizada con aspecto natural.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button type="button" class="accordion__trigger" aria-expanded="false">
+              <span>¿Necesito abono para confirmar mi cupo?</span>
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion__panel">
+              <div class="accordion__content">
+                Sí, solicitamos un abono de reserva (Nequi, Daviplata o transferencia) que se descuenta del valor final el día de tu servicio. Puedes reprogramar sin costo avisando con al menos 12 horas de anticipación.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button type="button" class="accordion__trigger" aria-expanded="false">
+              <span>¿Para qué usan mi correo y mi WhatsApp?</span>
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion__panel">
+              <div class="accordion__content">
+                Exclusivamente para enviarte tu bono de primera visita, confirmaciones de horario, promociones especiales de temporada y tu beneficio en el mes de tu cumpleaños. Nunca compartimos tus datos con terceros.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 15. FOOTER CON LISTA PRIVADA COMPLETA -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="brand">
+          <span class="brand__monogram" aria-hidden="true">S</span>
+          <span class="brand__text">
+            <span class="brand__name" data-brand>Siena Studio</span>
+            <span class="brand__sub">POPAYÁN · COLOMBIA</span>
+          </span>
+        </a>
+        <p>Estudio boutique especializado en visagismo de cejas y sistemas modernos de uñas en Popayán. Estética limpia, bioseguridad real y calidez.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Explorar</h4>
+        <a href="#experiencias">Experiencias</a>
+        <a href="#biblioteca">Color Library</a>
+        <a href="#bono-descuento">Bono 15% OFF</a>
+        <a href="#cotizador">Cotizador COP</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Estudio</h4>
+        <a href="#fundadora">Nuestra historia</a>
+        <a href="#vip">Tarjeta VIP</a>
+        <a href="#eventos">Bonos & Eventos</a>
+        <a href="#" data-instagram target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+
+      <div class="footer__col footer__club">
+        <h4>Únete a la lista privada</h4>
+        <p>Recibe tu bono <strong>15% OFF</strong>, promociones exclusivas y cupos anticipados de fin de semana.</p>
+        <form class="club-form" id="clubForm" data-lead-origin="footer_lista_privada">
+          <input type="text" name="nombre" placeholder="Tu nombre" required />
+          <input type="email" name="correo" placeholder="Tu correo electrónico" required />
+          <input type="tel" name="telefono" placeholder="Tu WhatsApp (ej: 312 456 7890)" minlength="7" required />
+          <label class="consent-check consent-check--compact">
+            <input type="checkbox" name="acepta_datos" required />
+            <span>Acepto recibir promociones y novedades (Ley 1581).</span>
+          </label>
+          <button type="submit" class="btn btn--primary btn--sm btn--full">Recibir mi PIN 15% OFF</button>
+          <p class="lead-feedback" id="clubFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span id="currentYear"></span> <span data-brand>Siena Studio</span> · Popayán, Cauca.</p>
+      <p>Nequi · Daviplata · Transferencia · Efectivo</p>
+    </div>
+  </footer>
+
+  <!-- MODAL POPUP DE BONO DE BIENVENIDA -->
+  <div class="modal" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoModalTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-promo></div>
+    <div class="modal__dialog modal__dialog--promo">
+      <button type="button" class="modal__close" aria-label="Cerrar ventana" data-close-promo>✕</button>
+
+      <div class="promo-modal__media">
+        <img src="servicio-unas.jpg" alt="Manicura soft gel minimalista en tono milky rose" />
+      </div>
+
+      <div class="promo-modal__form">
+        <form class="lead-form" id="modalVoucherForm" data-lead-origin="popup_bienvenida">
+          <h3 class="promo-modal__title" id="promoModalTitle">
+            Obtén un <span data-promo-percent>15%</span> de descuento en tu primera reserva. Te enviaremos tu PIN personal al correo.
+          </h3>
+
+          <input type="text" name="nombre" placeholder="Tu nombre (opcional)" autocomplete="given-name" />
+          <input type="email" name="correo" placeholder="Correo electrónico" autocomplete="email" required />
+          <input type="tel" name="telefono" placeholder="Número de WhatsApp (ej: 312 456 7890)" autocomplete="tel" minlength="7" required />
+
+          <label class="consent-check consent-check--compact promo-consent">
+            <input type="checkbox" name="acepta_datos" required />
+            <span>Acepto recibir promociones y el tratamiento de mis datos (Ley 1581 de 2012).</span>
+          </label>
+
+          <button type="submit" class="btn btn--primary btn--full">Enviar</button>
+          <p class="lead-feedback" id="modalVoucherFeedback" aria-live="polite"></p>
+
+          <p class="promo-legal">
+            Al registrarte, guardamos tus datos únicamente para enviarte tu bono, promociones exclusivas y confirmaciones de cita.
+          </p>
+        </form>
+
+        <div class="lead-success" id="modalVoucherSuccess" hidden>
+          <span class="success-pill">¡Bono enviado!</span>
+          <h3>Revisa tu correo</h3>
+          <p>Te enviamos tu <strong>PIN personal de 1 uso</strong> con el <strong><span data-promo-percent>15%</span> OFF</strong> (válido por 30 días). Envíalo por WhatsApp al agendar tu cita. Si no lo ves, revisa Spam.</p>
+          <button type="button" class="btn btn--primary btn--full" id="goToCalcAfterPopup">
+            Ver precios y servicios
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TARJETA FLOTANTE MINIMIZADA (ESQUINA INFERIOR IZQUIERDA) -->
+  <div class="promo-teaser" id="promoTeaser" role="region" aria-label="Bono de bienvenida" hidden>
+    <button type="button" class="promo-teaser__open" id="openTeaserBtn">
+      Obtén un <strong><span data-promo-percent>15%</span> de descuento</strong> en tu primera reserva. Recibe tu PIN personal.
+    </button>
+    <button type="button" class="promo-teaser__close" id="closeTeaserBtn" aria-label="Ocultar aviso de descuento">✕</button>
+  </div>
+
+  <!-- MODAL LIGHTBOX -->
+  <div class="modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Vista ampliada" aria-hidden="true">
+    <div class="modal__backdrop" data-close-lightbox></div>
+    <div class="modal__dialog modal__dialog--image">
+      <button type="button" class="modal__close" aria-label="Cerrar imagen" data-close-lightbox>✕</button>
+      <img id="lightboxImg" src="" alt="Fotografía ampliada" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="#" class="wa-float" data-wa-general target="_blank" rel="noopener noreferrer" aria-label="Agendar cita por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.82 13.97c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.68-.15.28.1 1.77.83 2.07.98.3.15.51.23.58.35.08.13.08.73-.17 1.41z"/>
+    </svg>
+    <span class="wa-float__tooltip">Agendar cita</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

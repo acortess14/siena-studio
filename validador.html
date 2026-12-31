@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Validador de PINes · Siena Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --card: #ffffff;
+      --ink: #2a201a;
+      --muted: #6e6056;
+      --accent: #b88a5f;
+      --accent-dark: #946b45;
+      --border: #e5dbd0;
+      --ok-bg: #e6f4ea;
+      --ok-text: #1e6b3a;
+      --bad-bg: #fce8e6;
+      --bad-text: #a5271d;
+      --exp-bg: #ececec;
+      --exp-text: #555555;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(42, 32, 26, 0.08);
+      overflow: hidden;
+    }
+
+    .header {
+      background: var(--ink);
+      color: #f8f3ec;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-kicker {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #d6b898;
+      margin-bottom: 2px;
+    }
+
+    .header h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8f3ec;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-logout:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .body { padding: 24px; }
+
+    .intro {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fdfbf8;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus { border-color: var(--accent); background: #fff; }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-row input {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: #3f3128; }
+
+    .btn-search {
+      background: var(--accent);
+      color: #fff;
+      white-space: nowrap;
+      padding: 13px 20px;
+    }
+
+    .btn-search:hover:not(:disabled) { background: var(--accent-dark); }
+
+    .btn-redeem {
+      background: #1e6b3a;
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-redeem:hover:not(:disabled) { background: #16522c; }
+
+    .btn-ghost {
+      background: #f1ebe4;
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .btn-wa {
+      background: #25d366;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      display: inline-block;
+      margin-top: 4px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .msg {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-top: 12px;
+    }
+
+    .msg-error { background: var(--bad-bg); color: var(--bad-text); }
+    .msg-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .msg-info { background: #f2ede7; color: var(--muted); }
+
+    .result-card {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fdfbf8;
+    }
+
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pin-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-pendiente { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-usado { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-vencido { background: var(--exp-bg); color: var(--exp-text); }
+
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .detail-full { grid-column: 1 / -1; }
+
+    .detail span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .detail strong {
+      font-size: 14px;
+      word-break: break-word;
+    }
+
+    .confirm-box {
+      background: #fff;
+      border: 1px solid #cde4d5;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .confirm-box p {
+      font-size: 13px;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <span class="brand-kicker">Siena Studio · Uso Interno</span>
+        <h1>Validador de PINes</h1>
+      </div>
+      <button type="button" class="btn-logout" id="logoutBtn" hidden>Salir</button>
+    </header>
+
+    <div class="body">
+      <!-- PANTALLA DE ACCESO -->
+      <section id="loginView">
+        <p class="intro">
+          Ingresa la clave del equipo para consultar cupones de primera visita y actualizar su estado en Google Sheets.
+        </p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="claveInput">Clave del equipo</label>
+            <input type="password" id="claveInput" placeholder="Escribe la clave privada" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginBtn">Ingresar al validador</button>
+          <div id="loginMsg" class="msg msg-error" hidden></div>
+        </form>
+      </section>
+
+      <!-- PANEL DE BÚSQUEDA Y VALIDACIÓN -->
+      <section id="panelView" hidden>
+        <form id="searchForm">
+          <label for="pinInput">PIN de la clienta</label>
+          <div class="search-row">
+            <input type="text" id="pinInput" placeholder="SIENA-5550 o 5550" autocomplete="off" required />
+            <button type="submit" class="btn btn-search" id="searchBtn">Buscar</button>
+          </div>
+          <p class="hint">Puedes escribir el código completo o solo los números (ej: <strong>5550</strong>).</p>
+        </form>
+
+        <div id="statusMsg" class="msg" hidden></div>
+
+        <article id="resultCard" class="result-card" hidden>
+          <div class="result-top">
+            <div class="pin-display" id="resPin">SIENA-0000</div>
+            <span class="badge" id="resBadge">Pendiente</span>
+          </div>
+
+          <div class="details">
+            <div class="detail detail-full">
+              <span>Clienta</span>
+              <strong id="resNombre">—</strong>
+            </div>
+            <div class="detail">
+              <span>Vence</span>
+              <strong id="resVence">—</strong>
+            </div>
+            <div class="detail">
+              <span>Total cotizado</span>
+              <strong id="resTotal">—</strong>
+            </div>
+            <div class="detail detail-full">
+              <span>Servicios</span>
+              <strong id="resServicios">—</strong>
+            </div>
+            <div class="detail detail-full">
+              <span>Correo</span>
+              <strong id="resCorreo">—</strong>
+            </div>
+            <div class="detail">
+              <span>WhatsApp</span>
+              <strong id="resTelefono">—</strong>
+              <a id="resWaLink" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir chat</a>
+            </div>
+            <div class="detail">
+              <span>Origen</span>
+              <strong id="resOrigen">—</strong>
+            </div>
+          </div>
+
+          <div id="redeemArea" hidden>
+            <button type="button" class="btn btn-redeem" id="openConfirmBtn">Marcar como usado</button>
+            <div id="confirmBox" class="confirm-box" hidden>
+              <p>¿Confirmas que este PIN ya se aplicó en la cita? Se cambiará a <strong>Usado</strong> en Sheets.</p>
+              <div class="confirm-actions">
+                <button type="button" class="btn btn-redeem" id="confirmRedeemBtn">Sí, confirmar</button>
+                <button type="button" class="btn btn-ghost" id="cancelConfirmBtn">Cancelar</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="lockedNotice" class="msg msg-info" hidden></div>
+        </article>
+      </section>
+
+      <a href="index.html" class="back-link">← Volver a la página principal</a>
+    </div>
+  </main>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbz6ghwyAJ5uAoVdt__imDiKTa-SoQgGp_qQeZy_TC-ROyl9XgxgAIBM-X8EiaehbfF9MQ/exec';
+    const SESSION_KEY = 'siena_validador_clave_v1';
+    const cop = new Intl.NumberFormat('es-CO', {
+      style: 'currency',
+      currency: 'COP',
+      maximumFractionDigits: 0
+    });
+
+    const loginView = document.getElementById('loginView');
+    const panelView = document.getElementById('panelView');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const loginForm = document.getElementById('loginForm');
+    const claveInput = document.getElementById('claveInput');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginMsg = document.getElementById('loginMsg');
+    const searchForm = document.getElementById('searchForm');
+    const pinInput = document.getElementById('pinInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const resultCard = document.getElementById('resultCard');
+    const redeemArea = document.getElementById('redeemArea');
+    const openConfirmBtn = document.getElementById('openConfirmBtn');
+    const confirmBox = document.getElementById('confirmBox');
+    const confirmRedeemBtn = document.getElementById('confirmRedeemBtn');
+    const cancelConfirmBtn = document.getElementById('cancelConfirmBtn');
+    const lockedNotice = document.getElementById('lockedNotice');
+
+    let currentPin = '';
+
+    function getClave() {
+      return sessionStorage.getItem(SESSION_KEY) || '';
+    }
+
+    function showMsg(el, text, type) {
+      el.textContent = text;
+      el.className = 'msg msg-' + type;
+      el.hidden = false;
+    }
+
+    function normalizePinInput(raw) {
+      const clean = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+      if (/^\d{4,6}$/.test(clean)) return 'SIENA-' + clean;
+      return clean;
+    }
+
+    function formatTotal(val) {
+      const n = Number(String(val || '').replace(/[^\d.-]/g, ''));
+      if (!isNaN(n) && n > 0) return cop.format(n) + ' COP';
+      return val ? String(val) : 'Sin cotizar';
+    }
+
+    function buildWaHref(tel) {
+      const digits = String(tel || '').replace(/\D/g, '');
+      if (digits.length < 7) return '';
+      if (digits.length === 10 && digits.startsWith('3')) return 'https://wa.me/57' + digits;
+      return 'https://wa.me/' + digits;
+    }
+
+    async function apiCall(params) {
+      const url = new URL(API_URL);
+      Object.keys(params).forEach((k) => url.searchParams.set(k, params[k]));
+      url.searchParams.set('_t', String(Date.now()));
+      const res = await fetch(url.toString(), { method: 'GET', cache: 'no-store' });
+      return res.json();
+    }
+
+    function openPanel() {
+      loginView.hidden = true;
+      panelView.hidden = false;
+      logoutBtn.hidden = false;
+      pinInput.focus();
+    }
+
+    function backToLogin(errorText) {
+      sessionStorage.removeItem(SESSION_KEY);
+      panelView.hidden = true;
+      logoutBtn.hidden = true;
+      resultCard.hidden = true;
+      statusMsg.hidden = true;
+      loginView.hidden = false;
+      claveInput.value = '';
+      if (errorText) showMsg(loginMsg, errorText, 'error');
+      else loginMsg.hidden = true;
+    }
+
+    function renderResult(data) {
+      currentPin = data.pin;
+      const estado = String(data.estado || 'Pendiente').trim();
+      const estadoLow = estado.toLowerCase();
+
+      document.getElementById('resPin').textContent = data.pin || '—';
+      document.getElementById('resNombre').textContent = data.nombre || 'Sin nombre';
+      document.getElementById('resVence').textContent = data.vence || 'Sin fecha';
+      document.getElementById('resTotal').textContent = formatTotal(data.total);
+      document.getElementById('resServicios').textContent = data.servicios || 'Sin especificar';
+      document.getElementById('resCorreo').textContent = data.correo || '—';
+      document.getElementById('resTelefono').textContent = data.telefono || '—';
+      document.getElementById('resOrigen').textContent = data.origen || '—';
+
+      const waLink = document.getElementById('resWaLink');
+      const waHref = buildWaHref(data.telefono);
+      if (waHref) {
+        waLink.href = waHref;
+        waLink.hidden = false;
+      } else {
+        waLink.hidden = true;
+      }
+
+      const badge = document.getElementById('resBadge');
+      badge.textContent = estado;
+      badge.className = 'badge ' + (
+        estadoLow === 'usado' ? 'badge-usado'
+          : estadoLow === 'vencido' ? 'badge-vencido'
+          : 'badge-pendiente'
+      );
+
+      confirmBox.hidden = true;
+      openConfirmBtn.hidden = false;
+
+      if (estadoLow === 'pendiente' && !data.estaVencido) {
+        redeemArea.hidden = false;
+        lockedNotice.hidden = true;
+      } else {
+        redeemArea.hidden = true;
+        lockedNotice.hidden = false;
+        lockedNotice.textContent = estadoLow === 'usado'
+          ? 'Este PIN ya fue utilizado y no se puede volver a redimir.'
+          : 'Este PIN superó su fecha de vencimiento (30 días).';
+      }
+
+      resultCard.hidden = false;
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const clave = claveInput.value;
+      if (!clave) return;
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Verificando...';
+      loginMsg.hidden = true;
+
+      try {
+        const res = await apiCall({ action: 'auth', clave });
+        if (!res.ok) {
+          showMsg(loginMsg, res.mensaje || 'Clave incorrecta.', 'error');
+        } else {
+          sessionStorage.setItem(SESSION_KEY, clave);
+          openPanel();
+        }
+      } catch (_) {
+        showMsg(loginMsg, 'No se pudo conectar con Google Sheets. Verifica que guardaste una Nueva versión en Apps Script.', 'error');
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Ingresar al validador';
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => backToLogin(''));
+
+    searchForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = normalizePinInput(pinInput.value);
+      pinInput.value = pin;
+
+      searchBtn.disabled = true;
+      searchBtn.textContent = '...';
+      statusMsg.hidden = true;
+      resultCard.hidden = true;
+
+      try {
+        const res = await apiCall({ action: 'buscar', clave: getClave(), pin });
+        if (!res.ok) {
+          if (res.error === 'clave_invalida') return backToLogin(res.mensaje);
+          showMsg(statusMsg, res.mensaje || 'No se encontró el PIN.', 'error');
+          return;
+        }
+        renderResult(res.data);
+      } catch (_) {
+        showMsg(statusMsg, 'Error de conexión al consultar Google Sheets.', 'error');
+      } finally {
+        searchBtn.disabled = false;
+        searchBtn.textContent = 'Buscar';
+      }
+    });
+
+    openConfirmBtn.addEventListener('click', () => {
+      openConfirmBtn.hidden = true;
+      confirmBox.hidden = false;
+    });
+
+    cancelConfirmBtn.addEventListener('click', () => {
+      confirmBox.hidden = true;
+      openConfirmBtn.hidden = false;
+    });
+
+    confirmRedeemBtn.addEventListener('click', async () => {
+      if (!currentPin) return;
+      confirmRedeemBtn.disabled = true;
+      confirmRedeemBtn.textContent = 'Guardando...';
+      statusMsg.hidden = true;
+
+      try {
+        const res = await apiCall({ action: 'marcar_usado', clave: getClave(), pin: currentPin });
+        if (!res.ok) {
+          if (res.error === 'clave_invalida') return backToLogin(res.mensaje);
+          showMsg(statusMsg, res.mensaje || 'No se pudo actualizar el PIN.', 'error');
+          if (res.data) renderResult(res.data);
+          return;
+        }
+        renderResult(res.data);
+        showMsg(statusMsg, '✓ Listo: ' + currentPin + ' quedó marcado como Usado en Google Sheets.', 'ok');
+      } catch (_) {
+        showMsg(statusMsg, 'Error de conexión al actualizar el estado.', 'error');
+      } finally {
+        confirmRedeemBtn.disabled = false;
+        confirmRedeemBtn.textContent = 'Sí, confirmar';
+      }
+    });
+
+    // Si ya ingresó la clave en esta pestaña, entra directo
+    if (getClave()) openPanel();
+  </script>
+</body>
+</html>
